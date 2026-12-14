@@ -9,11 +9,13 @@ vi.mock("@google/genai", () => ({
 }))
 
 import { POST } from "@/app/api/chat/route"
+import { MAX_PER_MINUTE, resetRateLimit } from "@/lib/chat/rate-limit"
 
-function post(body: unknown) {
+function post(body: unknown, ip = "1.1.1.1") {
   return POST(
     new NextRequest("http://localhost/api/chat", {
       method: "POST",
+      headers: { "x-real-ip": ip },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   )
@@ -23,6 +25,7 @@ const ask = (content: string, extra = {}) => ({ messages: [{ role: "user", conte
 const sentToGemini = () => generateContent.mock.calls[0][0]
 
 beforeEach(() => {
+  resetRateLimit()
   generateContent.mockReset().mockResolvedValue({ text: "  respuesta  " })
 })
 
@@ -105,12 +108,38 @@ describe("POST /api/chat: mensajes", () => {
     expect(generateContent).not.toHaveBeenCalled()
   })
 
-  it("si Gemini falla (por ejemplo, por cuota) responde 500 sin filtrar el detalle", async () => {
+  it("si Gemini falla responde 500 sin filtrar el detalle", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {})
-    generateContent.mockRejectedValue(new Error("429 RESOURCE_EXHAUSTED secreto"))
+    generateContent.mockRejectedValue(new Error("detalle secreto"))
     const res = await post(ask("hola"))
     expect(res.status).toBe(500)
     expect(await res.json()).toEqual({ error: "Internal error" })
+    log.mockRestore()
+  })
+})
+
+describe("POST /api/chat: límites", () => {
+  it("frena al visitante que pregunta demasiado rápido, sin llamar a Gemini ni afectar a otros", async () => {
+    for (let i = 0; i < MAX_PER_MINUTE; i++) expect((await post(ask("hola"))).status).toBe(200)
+    const blocked = await post(ask("hola"))
+    expect(blocked.status).toBe(429)
+    expect(await blocked.json()).toEqual({ error: "too_fast" })
+    expect(Number(blocked.headers.get("Retry-After"))).toBeGreaterThan(0)
+    expect(generateContent).toHaveBeenCalledTimes(MAX_PER_MINUTE)
+    expect((await post(ask("hola"), "2.2.2.2")).status).toBe(200)
+  })
+
+  it("los pedidos inválidos no gastan el límite", async () => {
+    for (let i = 0; i < MAX_PER_MINUTE + 1; i++) await post({})
+    expect((await post(ask("hola"))).status).toBe(200)
+  })
+
+  it("avisa cuando Gemini se quedó sin cuota", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {})
+    generateContent.mockRejectedValue(Object.assign(new Error("RESOURCE_EXHAUSTED"), { status: 429 }))
+    const res = await post(ask("hola"))
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ error: "quota" })
     log.mockRestore()
   })
 })

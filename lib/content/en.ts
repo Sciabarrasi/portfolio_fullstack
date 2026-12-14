@@ -306,8 +306,15 @@ export const en: Content = {
       reset: "Restart conversation",
       send: "Send message",
       disclaimer: "AI-generated answers based on my CV and background. They may contain mistakes.",
-      error:
-        "Sorry, I couldn't answer right now. Please try again in a few seconds or email Gianluca directly at sciabarrasi.gianluca@gmail.com.",
+      errors: {
+        generic:
+          "Sorry, I couldn't answer right now. Please try again in a few seconds or email Gianluca directly at sciabarrasi.gianluca@gmail.com.",
+        too_fast: "That's a bit fast for me. Please wait a minute and ask me again.",
+        daily_limit:
+          "You've reached today's question limit. To keep the conversation going, email Gianluca directly at sciabarrasi.gianluca@gmail.com.",
+        quota:
+          "I've received a lot of questions and can't answer more for now. Please try again later or email Gianluca directly at sciabarrasi.gianluca@gmail.com.",
+      },
     },
   },
 }

@@ -19,6 +19,7 @@ async function ask(locale: "es" | "en", question: string): Promise<string> {
     const res = await POST(
       new NextRequest("http://localhost/api/chat", {
         method: "POST",
+        headers: { "x-real-ip": `test-${Math.random()}` }, // para no chocar con el límite por visitante
         body: JSON.stringify({ locale, messages: [{ role: "user", content: question }] }),
       }),
     )

@@ -112,7 +112,8 @@ export type Content = {
       reset: string
       send: string
       disclaimer: string
-      error: string
+      /** Mensajes según el código de error de /api/chat; `generic` para cualquier otro. */
+      errors: { generic: string; too_fast: string; daily_limit: string; quota: string }
     }
   }
 }

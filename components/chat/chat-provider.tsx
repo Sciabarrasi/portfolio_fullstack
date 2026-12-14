@@ -29,7 +29,7 @@ function uid() {
 
 export function ChatProvider({ children }: { children: React.ReactNode }) {
   const { locale, ui } = useContent()
-  const errorMessage = ui.chat.error
+  const errorMessages = ui.chat.errors
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [loading, setLoading] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false)
@@ -48,6 +48,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       setMessages((prev) => [...prev, userMsg])
       setLoading(true)
 
+      let errorMessage = errorMessages.generic
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -57,7 +58,13 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             messages: history.map(({ role, content }) => ({ role, content })),
           }),
         })
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        if (!res.ok) {
+          const { error } = (await res.json().catch(() => ({}))) as { error?: string }
+          if (error && Object.hasOwn(errorMessages, error)) {
+            errorMessage = errorMessages[error as keyof typeof errorMessages]
+          }
+          throw new Error(`HTTP ${res.status}`)
+        }
         const data = (await res.json()) as { reply?: string }
         setMessages((prev) => [
           ...prev,
@@ -77,7 +84,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         setLoading(false)
       }
     },
-    [loading, locale, errorMessage],
+    [loading, locale, errorMessages],
   )
 
   const reset = useCallback(() => setMessages([]), [])
