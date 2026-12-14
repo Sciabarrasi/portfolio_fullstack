@@ -1,17 +1,19 @@
-import { skillGroups } from "@/lib/portfolio-data"
+import type { Content } from "@/lib/content/types"
 import { SectionHeading } from "./section-heading"
 
-export function Stack() {
+export function Stack({ content }: { content: Content }) {
+  const t = content.ui.stack
+
   return (
     <section id="stack" className="py-20 sm:py-24">
       <SectionHeading
-        eyebrow="Stack tecnológico"
-        title="Las herramientas con las que construyo."
-        description="Del frontend a la nube: lo que usé en producción y lo que sigo sumando."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group) => (
+        {content.skillGroups.map((group) => (
           <section key={group.category} className="card p-5 sm:p-6">
             <h3 className="font-mono text-xs tracking-[0.15em] text-primary uppercase">{group.category}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">

@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import { useContent } from "@/components/content-provider"
 
 export type ChatMessage = {
   id: string
@@ -27,6 +28,8 @@ function uid() {
 }
 
 export function ChatProvider({ children }: { children: React.ReactNode }) {
+  const { locale, ui } = useContent()
+  const errorMessage = ui.chat.error
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [loading, setLoading] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false)
@@ -50,6 +53,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            locale,
             messages: history.map(({ role, content }) => ({ role, content })),
           }),
         })
@@ -66,15 +70,14 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             id: uid(),
             role: "assistant",
             error: true,
-            content:
-              "Ups, no pude responder en este momento. Probá de nuevo en unos segundos o escribile directo a sciabarrasi.gianluca@gmail.com.",
+            content: errorMessage,
           },
         ])
       } finally {
         setLoading(false)
       }
     },
-    [loading],
+    [loading, locale, errorMessage],
   )
 
   const reset = useCallback(() => setMessages([]), [])

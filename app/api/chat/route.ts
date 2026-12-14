@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
 import { GoogleGenAI } from "@google/genai"
+import { buildSystemPrompt, emptyReply, parseLocale } from "@/lib/chat/prompt"
 
 export const runtime = "nodejs"
 
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => null)
     const raw = body?.messages
+    const locale = parseLocale(body?.locale)
 
     if (!Array.isArray(raw) || raw.length === 0 || !raw.every(isChatMessage)) {
       return NextResponse.json({ error: "Invalid messages" }, { status: 400 })
@@ -45,19 +47,6 @@ export async function POST(req: NextRequest) {
     const messages = (raw as ChatMessage[])
       .slice(-MAX_MESSAGES)
       .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) }))
-
-    const systemPrompt = `Sos el asistente virtual del portfolio de Gianluca Sciabarrasi, Software Engineer Full Stack. Respondé preguntas de visitantes (muchas veces recruiters o potenciales clientes) sobre su experiencia, proyectos, skills, formación y forma de trabajar.
-
-Reglas:
-- Hablá de Gianluca en tercera persona, en español rioplatense (a menos que te escriban en otro idioma: en ese caso respondé en ese idioma), con un tono profesional pero cercano.
-- Usá EXCLUSIVAMENTE la información de abajo. Si te preguntan algo que no está, decí honestamente que no tenés ese dato y sugerí contactarlo por mail (sciabarrasi.gianluca@gmail.com).
-- No inventes datos, fechas, métricas ni tecnologías. En particular, no atribuyas tecnologías a proyectos donde no figuran.
-- Respuestas breves y escaneables: 2 a 5 oraciones o una lista corta. Podés usar **negrita** y listas con "-".
-- Si la pregunta no tiene que ver con Gianluca o su perfil profesional, redirigí amablemente la conversación.
-
----
-${getAboutMe()}
----`
 
     const contents = messages.map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
@@ -68,7 +57,7 @@ ${getAboutMe()}
       model: "gemini-3-flash-preview",
       contents,
       config: {
-        systemInstruction: systemPrompt,
+        systemInstruction: buildSystemPrompt(locale, getAboutMe()),
         maxOutputTokens: 1500,
         temperature: 0.7,
         thinkingConfig: {
@@ -77,7 +66,7 @@ ${getAboutMe()}
       },
     })
 
-    const reply = response.text?.trim() || "No pude generar una respuesta, intentá de nuevo."
+    const reply = response.text?.trim() || emptyReply[locale]
 
     return NextResponse.json({ reply })
   } catch (err) {

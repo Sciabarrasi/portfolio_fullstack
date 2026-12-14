@@ -2,10 +2,12 @@
 
 import { useState } from "react"
 import { Check, Copy, Download, Mail } from "lucide-react"
-import { profile } from "@/lib/portfolio-data"
+import { useContent } from "@/components/content-provider"
+import { profile } from "@/lib/content/shared"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
 
 export function Contact() {
+  const t = useContent().ui.contact
   const [copied, setCopied] = useState(false)
 
   async function copyEmail() {
@@ -21,7 +23,7 @@ export function Contact() {
   const links = [
     { href: profile.linkedin, label: "LinkedIn", detail: "gianluca-sciabarrasi", icon: LinkedinIcon, external: true },
     { href: profile.github, label: "GitHub", detail: "Sciabarrasi", icon: GithubIcon, external: true },
-    { href: profile.cv, label: "Currículum", detail: "Descargar PDF", icon: Download, download: true },
+    { href: profile.cv, label: t.resume, detail: t.resumeDetail, icon: Download, download: true },
   ]
 
   return (
@@ -32,11 +34,10 @@ export function Contact() {
 
         <div className="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <p className="section-eyebrow">Contacto</p>
-            <h2 className="section-title mt-3">¿Tenés un proceso que se puede simplificar? Hablemos.</h2>
+            <p className="section-eyebrow">{t.eyebrow}</p>
+            <h2 className="section-title mt-3">{t.title}</h2>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-              Busco sumarme a un equipo donde pueda seguir construyendo software que resuelva problemas
-              reales. También estoy abierto a proyectos a medida.
+              {t.description}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -45,16 +46,16 @@ export function Contact() {
                 className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
               >
                 <Mail className="size-4" />
-                Escribime
+                {t.emailMe}
               </a>
               <button
                 type="button"
                 onClick={copyEmail}
                 className="inline-flex h-12 items-center gap-2 rounded-full border border-border-strong px-5 font-mono text-sm transition-colors hover:border-primary"
-                aria-label="Copiar email"
+                aria-label={t.copyEmail}
               >
                 {copied ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}
-                <span className="max-w-[60vw] truncate">{copied ? "¡Copiado!" : profile.email}</span>
+                <span className="max-w-[60vw] truncate">{copied ? t.copied : profile.email}</span>
               </button>
             </div>
           </div>

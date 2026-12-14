@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ArrowUp, RotateCcw, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { profile, suggestedQuestions } from "@/lib/portfolio-data"
+import { useContent } from "@/components/content-provider"
 import { useChat } from "./chat-provider"
 import { Markdown } from "./markdown"
 
@@ -17,6 +17,8 @@ export function ChatWindow({
   compact?: boolean
 }) {
   const { messages, loading, sendMessage, reset } = useChat()
+  const { suggestedQuestions, ui } = useContent()
+  const t = ui.chat
   const [input, setInput] = useState("")
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
@@ -48,8 +50,7 @@ export function ChatWindow({
             <div className="flex items-start gap-3">
               <AssistantAvatar />
               <div className="rounded-2xl rounded-tl-sm bg-surface-2 px-4 py-3 text-sm leading-relaxed text-foreground/90">
-                ¡Hola! Soy el asistente de {profile.firstName}. Preguntame sobre su experiencia,
-                sus proyectos, su stack o cómo trabaja.
+                {t.greeting}
               </div>
             </div>
             <div className="flex flex-wrap gap-2 pl-11">
@@ -98,7 +99,7 @@ export function ChatWindow({
               <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
               <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
               <span className="size-1.5 animate-bounce rounded-full bg-primary" />
-              <span className="sr-only">El asistente está escribiendo</span>
+              <span className="sr-only">{t.typing}</span>
             </div>
           </div>
         )}
@@ -123,8 +124,8 @@ export function ChatWindow({
                 submit()
               }
             }}
-            placeholder="Escribí tu pregunta…"
-            aria-label="Mensaje para el asistente"
+            placeholder={t.placeholder}
+            aria-label={t.inputLabel}
             maxLength={1000}
             className="max-h-32 min-h-9 flex-1 resize-none bg-transparent py-2 text-sm text-foreground outline-none placeholder:text-subtle-foreground [field-sizing:content] focus-visible:outline-none"
           />
@@ -133,8 +134,8 @@ export function ChatWindow({
               type="button"
               onClick={reset}
               className="flex size-9 shrink-0 items-center justify-center rounded-lg text-subtle-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
-              aria-label="Reiniciar conversación"
-              title="Reiniciar conversación"
+              aria-label={t.reset}
+              title={t.reset}
             >
               <RotateCcw className="size-4" />
             </button>
@@ -143,13 +144,13 @@ export function ChatWindow({
             type="submit"
             disabled={!input.trim() || loading}
             className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-all hover:bg-primary-strong disabled:opacity-35"
-            aria-label="Enviar mensaje"
+            aria-label={t.send}
           >
             <ArrowUp className="size-4" />
           </button>
         </div>
         <p className="mt-2 px-1 text-[11px] text-subtle-foreground">
-          Respuestas generadas con IA a partir de mi CV y trayectoria. Pueden contener errores.
+          {t.disclaimer}
         </p>
       </form>
     </div>
