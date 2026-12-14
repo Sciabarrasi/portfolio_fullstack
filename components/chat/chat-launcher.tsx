@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Sparkles, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useContent } from "@/components/content-provider"
 import { useChat } from "./chat-provider"
 import { ChatWindow } from "./chat-window"
 
@@ -11,6 +12,7 @@ import { ChatWindow } from "./chat-window"
  * "Asistente IA", y se oculta mientras esa sección está en pantalla.
  */
 export function ChatLauncher() {
+  const t = useContent().ui.chat
   const { panelOpen, setPanelOpen } = useChat()
   const [sectionVisible, setSectionVisible] = useState(false)
 
@@ -42,7 +44,7 @@ export function ChatLauncher() {
       <button
         type="button"
         onClick={() => setPanelOpen(true)}
-        aria-label="Abrir asistente IA"
+        aria-label={t.open}
         aria-expanded={panelOpen}
         className={cn(
           "group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full border border-primary/40 bg-surface-2/95 py-3 pr-5 pl-4 text-sm font-medium text-foreground shadow-[0_10px_40px_-10px_oklch(0.8_0.1_165/0.45)] backdrop-blur transition-all duration-300 hover:border-primary sm:right-6 sm:bottom-6",
@@ -53,13 +55,13 @@ export function ChatLauncher() {
           <Sparkles className="size-3.5" />
           <span className="absolute inset-0 animate-ping rounded-full bg-primary/40 [animation-duration:2.5s]" />
         </span>
-        Preguntale a mi IA
+        {t.launcher}
       </button>
 
       <div
         role="dialog"
         aria-modal="false"
-        aria-label="Asistente IA"
+        aria-label={t.dialogLabel}
         className={cn(
           "fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-border bg-surface shadow-2xl transition-all duration-300 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[min(640px,calc(100dvh-7rem))] sm:w-[400px] sm:rounded-2xl",
           panelOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0",
@@ -72,9 +74,9 @@ export function ChatLauncher() {
               <Sparkles className="size-4" />
             </span>
             <div>
-              <p className="text-sm font-semibold">Asistente de Gianluca</p>
+              <p className="text-sm font-semibold">{t.name}</p>
               <p className="flex items-center gap-1.5 text-xs text-subtle-foreground">
-                <span className="size-1.5 rounded-full bg-primary" /> En línea · responde con IA
+                <span className="size-1.5 rounded-full bg-primary" /> {t.status}
               </p>
             </div>
           </div>
@@ -82,7 +84,7 @@ export function ChatLauncher() {
             type="button"
             onClick={() => setPanelOpen(false)}
             className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
-            aria-label="Cerrar asistente"
+            aria-label={t.close}
           >
             <X className="size-4" />
           </button>

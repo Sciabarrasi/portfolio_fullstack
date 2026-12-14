@@ -12,7 +12,8 @@ Actualmente busca sumarse a un equipo donde pueda seguir desarrollando software 
 - LinkedIn: linkedin.com/in/gianluca-sciabarrasi
 - GitHub: github.com/Sciabarrasi
 - Ubicación: Santa Fe, Argentina
-- El CV en PDF se puede descargar desde el portfolio.
+- El CV en PDF (en español) se puede descargar desde el portfolio.
+- El portfolio está disponible en español y en inglés.
 
 ## Disponibilidad
 - Está disponible para trabajos full time y part time.

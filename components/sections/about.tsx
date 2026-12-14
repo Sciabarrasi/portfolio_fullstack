@@ -1,20 +1,18 @@
 import { Ear, Repeat, Workflow } from "lucide-react"
-import { about } from "@/lib/portfolio-data"
+import { Highlighted } from "@/components/highlighted"
+import type { Content } from "@/lib/content/types"
 import { SectionHeading } from "./section-heading"
 
 const icons = [Ear, Repeat, Workflow]
 
-export function About() {
+export function About({ content }: { content: Content }) {
+  const { about, ui } = content
+
   return (
     <section id="sobre-mi" className="py-20 sm:py-24">
       <SectionHeading
-        eyebrow="Sobre mí"
-        title={
-          <>
-            El buen software empieza por <span className="text-primary">escuchar</span>, no por la
-            tecnología.
-          </>
-        }
+        eyebrow={ui.about.eyebrow}
+        title={<Highlighted text={ui.about.title} />}
       />
 
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">

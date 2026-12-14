@@ -1,15 +1,18 @@
 import { ArrowUpRight, BadgeCheck, GraduationCap, Languages } from "lucide-react"
-import { education, languages } from "@/lib/portfolio-data"
+import type { Content } from "@/lib/content/types"
 import { cn } from "@/lib/utils"
 import { SectionHeading } from "./section-heading"
 
-export function Education() {
+export function Education({ content }: { content: Content }) {
+  const { education, languages } = content
+  const t = content.ui.education
+
   return (
     <section id="formacion" className="py-20 sm:py-24">
       <SectionHeading
-        eyebrow="Formación"
-        title="Aprendizaje continuo."
-        description="Formación técnica, bootcamps y cursos que acompañan la experiencia práctica."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
 
       <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
@@ -44,9 +47,9 @@ export function Education() {
                     className="mt-3 ml-8 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
                   >
                     <BadgeCheck className="size-4" />
-                    Ver certificado
+                    {t.viewCertificate}
                     <ArrowUpRight className="size-3.5" />
-                    <span className="sr-only">(se abre en una pestaña nueva)</span>
+                    <span className="sr-only">{t.newTab}</span>
                   </a>
                 )}
               </div>
@@ -57,7 +60,7 @@ export function Education() {
         <div className="card h-fit p-6">
           <div className="flex items-center gap-2">
             <Languages className="size-5 text-primary" />
-            <h3 className="font-semibold">Idiomas</h3>
+            <h3 className="font-semibold">{t.languages}</h3>
           </div>
           <ul className="mt-5 space-y-4">
             {languages.map((lang) => (

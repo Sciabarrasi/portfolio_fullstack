@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check, HeartPulse, Building, Trophy } from "lucide-react"
-import { projects } from "@/lib/portfolio-data"
+import type { Content } from "@/lib/content/types"
 import { SectionHeading } from "./section-heading"
 
 const projectIcons: Record<string, typeof Trophy> = {
@@ -8,17 +8,19 @@ const projectIcons: Record<string, typeof Trophy> = {
   chiozzi: Building,
 }
 
-export function Projects() {
+export function Projects({ content }: { content: Content }) {
+  const t = content.ui.projects
+
   return (
     <section id="proyectos" className="py-20 sm:py-24">
       <SectionHeading
-        eyebrow="Proyectos freelance"
-        title="Sistemas a medida, de punta a punta."
-        description="Proyectos que llevé adelante en contacto directo con cada cliente: entender el problema, diseñar la solución, desarrollarla y acompañarla en producción."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
 
       <div className="space-y-6">
-        {projects.map((project, index) => {
+        {content.projects.map((project, index) => {
           const Icon = projectIcons[project.slug] ?? Building
           return (
             <article
@@ -46,11 +48,11 @@ export function Projects() {
 
                 <dl className="mt-6 grid gap-5 sm:grid-cols-2">
                   <div>
-                    <dt className="font-mono text-xs tracking-wider text-amber uppercase">El problema</dt>
+                    <dt className="font-mono text-xs tracking-wider text-amber uppercase">{t.problem}</dt>
                     <dd className="mt-2 leading-relaxed text-foreground/85">{project.problem}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-xs tracking-wider text-primary uppercase">La solución</dt>
+                    <dt className="font-mono text-xs tracking-wider text-primary uppercase">{t.solution}</dt>
                     <dd className="mt-2 leading-relaxed text-foreground/85">{project.solution}</dd>
                   </div>
                 </dl>
@@ -78,7 +80,7 @@ export function Projects() {
                         rel="noopener noreferrer"
                         className="ml-1 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                       >
-                        Ver código
+                        {t.viewCode}
                         <ArrowUpRight className="size-4" />
                       </a>
                     )}
@@ -87,7 +89,7 @@ export function Projects() {
               </div>
 
               <div className="flex flex-col justify-center rounded-xl border border-border bg-background/50 p-6 text-center lg:text-left">
-                <p className="font-mono text-xs tracking-wider text-subtle-foreground uppercase">Impacto</p>
+                <p className="font-mono text-xs tracking-wider text-subtle-foreground uppercase">{t.impact}</p>
                 <p className="mt-2 font-display text-5xl font-semibold text-amber">{project.impact.value}</p>
                 <p className="mt-2 text-sm text-muted-foreground">{project.impact.label}</p>
               </div>

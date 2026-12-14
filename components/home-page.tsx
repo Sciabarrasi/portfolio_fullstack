@@ -8,26 +8,27 @@ import { Stack } from "@/components/sections/stack"
 import { Education } from "@/components/sections/education"
 import { Assistant } from "@/components/sections/assistant"
 import { Contact } from "@/components/sections/contact"
-import { profile } from "@/lib/portfolio-data"
+import { profile } from "@/lib/content/shared"
+import type { Content } from "@/lib/content/types"
 
-export default function HomePage() {
+export function HomePage({ content }: { content: Content }) {
   return (
     <>
       <a
         href="#sobre-mi"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-surface-2 focus:px-4 focus:py-2"
       >
-        Saltar al contenido
+        {content.ui.skipToContent}
       </a>
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Stack />
-        <Education />
-        <Assistant />
+        <Hero content={content} />
+        <About content={content} />
+        <Experience content={content} />
+        <Projects content={content} />
+        <Stack content={content} />
+        <Education content={content} />
+        <Assistant content={content} />
         <Contact />
       </main>
       <footer className="border-t border-border">
@@ -35,7 +36,7 @@ export default function HomePage() {
           <p>
             © {new Date().getFullYear()} {profile.firstName} {profile.lastName}
           </p>
-          <p>Hecho con Next.js, TypeScript y Tailwind CSS.</p>
+          <p>{content.ui.footer}</p>
         </div>
       </footer>
       <ChatLauncher />

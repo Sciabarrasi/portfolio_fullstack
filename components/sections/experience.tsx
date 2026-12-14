@@ -1,14 +1,18 @@
 import { Building2, ChevronDown, Quote } from "lucide-react"
-import { experiences, recommendation } from "@/lib/portfolio-data"
+import { letter } from "@/lib/content/shared"
+import type { Content } from "@/lib/content/types"
 import { SectionHeading } from "./section-heading"
 
-export function Experience() {
+export function Experience({ content }: { content: Content }) {
+  const { experiences, recommendation } = content
+  const t = content.ui.experience
+
   return (
     <section id="experiencia" className="py-20 sm:py-24">
       <SectionHeading
-        eyebrow="Experiencia"
-        title="Producto real, usuarios reales, ciclo completo."
-        description="Desarrollo, QA y soporte para una plataforma Fintech de Estados Unidos: desde construir la funcionalidad hasta ver cómo la vive el usuario final."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
 
       <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
@@ -23,7 +27,7 @@ export function Experience() {
                   <h3 className="font-display text-xl font-semibold">{exp.role}</h3>
                   <p className="mt-1 text-muted-foreground">
                     <span className="font-medium text-foreground">{exp.company}</span> · {exp.modality}{" "}
-                    para <span className="font-medium text-primary">{exp.client}</span>
+                    {t.forClient} <span className="font-medium text-primary">{exp.client}</span>
                   </p>
                 </div>
               </div>
@@ -43,7 +47,7 @@ export function Experience() {
               ))}
             </ul>
 
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Tecnologías utilizadas">
+            <ul className="mt-7 flex flex-wrap gap-2" aria-label={t.technologies}>
               {exp.stack.map((tech) => (
                 <li key={tech} className="chip font-mono">
                   {tech}
@@ -57,15 +61,15 @@ export function Experience() {
           <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-amber/10 blur-3xl" />
           <Quote className="size-8 text-amber" aria-hidden="true" />
           <p id="recomendacion" className="mt-2 font-mono text-xs tracking-[0.2em] text-amber uppercase">
-            Carta de recomendación
+            {t.letter}
           </p>
-          <blockquote className="mt-5 font-display text-xl leading-snug text-foreground/95 text-pretty sm:text-2xl">
-            “{recommendation.highlight}”
+          <blockquote lang="en" className="mt-5 font-display text-xl leading-snug text-foreground/95 text-pretty sm:text-2xl">
+            “{letter.highlight}”
           </blockquote>
           <div className="mt-6 border-t border-border pt-5">
-            <p className="font-semibold">{recommendation.author}</p>
+            <p className="font-semibold">{letter.author}</p>
             <p className="text-sm text-muted-foreground">
-              {recommendation.authorRole} · {recommendation.company}
+              {letter.authorRole} · {letter.company}
             </p>
           </div>
           <p className="mt-4 text-sm text-subtle-foreground">
@@ -74,18 +78,18 @@ export function Experience() {
 
           <details className="group mt-6">
             <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium text-primary hover:underline [&::-webkit-details-marker]:hidden">
-              Leer la carta completa (inglés)
+              {t.readLetter}
               <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </summary>
-            <div className="mt-4 space-y-3 border-l-2 border-amber/40 pl-4 text-sm leading-relaxed text-muted-foreground">
+            <div lang="en" className="mt-4 space-y-3 border-l-2 border-amber/40 pl-4 text-sm leading-relaxed text-muted-foreground">
               <p className="font-medium text-foreground/90">To Whom It May Concern:</p>
-              {recommendation.fullText.map((p) => (
+              {letter.fullText.map((p) => (
                 <p key={p}>{p}</p>
               ))}
               <p>
                 Sincerely,
                 <br />
-                {recommendation.author} — {recommendation.authorRole}, {recommendation.company}
+                {letter.author} — {letter.authorRole}, {letter.company}
               </p>
             </div>
           </details>
