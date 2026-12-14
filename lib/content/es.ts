@@ -308,8 +308,15 @@ export const es: Content = {
       send: "Enviar mensaje",
       disclaimer:
         "Respuestas generadas con IA a partir de mi CV y trayectoria. Pueden contener errores.",
-      error:
-        "Ups, no pude responder en este momento. Probá de nuevo en unos segundos o escribile directo a sciabarrasi.gianluca@gmail.com.",
+      errors: {
+        generic:
+          "Ups, no pude responder en este momento. Probá de nuevo en unos segundos o escribile directo a sciabarrasi.gianluca@gmail.com.",
+        too_fast: "Vas muy rápido para mí. Esperá un minuto y volvé a preguntarme.",
+        daily_limit:
+          "Llegaste al límite de preguntas por hoy. Para seguir la charla, escribile directo a Gianluca: sciabarrasi.gianluca@gmail.com.",
+        quota:
+          "Recibí muchas consultas y por ahora no puedo responder más. Probá más tarde o escribile directo a Gianluca: sciabarrasi.gianluca@gmail.com.",
+      },
     },
   },
 }

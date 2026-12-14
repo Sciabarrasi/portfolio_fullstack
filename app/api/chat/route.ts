@@ -3,6 +3,7 @@ import fs from "fs"
 import path from "path"
 import { GoogleGenAI } from "@google/genai"
 import { buildSystemPrompt, emptyReply, parseLocale } from "@/lib/chat/prompt"
+import { checkRateLimit, getVisitor } from "@/lib/chat/rate-limit"
 
 export const runtime = "nodejs"
 
@@ -44,6 +45,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid messages" }, { status: 400 })
     }
 
+    const limit = checkRateLimit(getVisitor(req.headers))
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: limit.reason === "day" ? "daily_limit" : "too_fast" },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+      )
+    }
+
     const messages = (raw as ChatMessage[])
       .slice(-MAX_MESSAGES)
       .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) }))
@@ -71,6 +80,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ reply })
   } catch (err) {
     console.error("Chat endpoint error:", err)
+    // Gemini se quedó sin cuota: no es culpa del visitante, pero reintentar enseguida no sirve.
+    if ((err as { status?: number } | null)?.status === 429) {
+      return NextResponse.json({ error: "quota" }, { status: 503 })
+    }
     return NextResponse.json({ error: "Internal error" }, { status: 500 })
   }
 }

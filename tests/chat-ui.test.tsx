@@ -54,13 +54,22 @@ describe.each([es, en])("chat del sitio en $locale", (content) => {
   })
 
   it("si la API falla, muestra el error en su idioma y no lo reenvía en el historial", async () => {
-    fetchMock.mockResolvedValueOnce({ ok: false, status: 500 })
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({ error: "Internal error" }) })
     const { user, input } = renderChat(content)
     await user.type(input, "uno{Enter}")
-    await screen.findByText(t.error)
+    await screen.findByText(t.errors.generic)
     await user.type(input, "dos{Enter}")
     await screen.findByText("ok")
     expect(body(1).messages.map((m: { content: string }) => m.content)).toEqual(["uno", "dos"])
+  })
+})
+
+describe.each([es, en])("límites del chat en $locale", (content) => {
+  it.each(["too_fast", "daily_limit", "quota"] as const)("explica el error %s", async (error) => {
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 429, json: async () => ({ error }) })
+    const { user, input } = renderChat(content)
+    await user.type(input, "hola{Enter}")
+    expect(await screen.findByText(content.ui.chat.errors[error])).toBeTruthy()
   })
 })
 
