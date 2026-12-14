@@ -52,8 +52,8 @@ describe("contenido en español e inglés", () => {
 
 describe("metadata", () => {
   it("cada idioma tiene su canonical y enlaza al otro", () => {
-    expect(buildMetadata(es).alternates?.canonical).toBe("/")
-    expect(buildMetadata(en).alternates?.canonical).toBe("/en")
-    expect(buildMetadata(en).alternates?.languages).toMatchObject({ es: "/", en: "/en" })
+    expect(buildMetadata(es).alternates?.canonical).toBe("/es")
+    expect(buildMetadata(en).alternates?.canonical).toBe("/")
+    expect(buildMetadata(en).alternates?.languages).toEqual({ en: "/", es: "/es", "x-default": "/" })
   })
 })

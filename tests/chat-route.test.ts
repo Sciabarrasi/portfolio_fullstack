@@ -37,11 +37,12 @@ describe("POST /api/chat: idioma", () => {
     expect(sentToGemini().config.systemInstruction).toContain("ÚNICAMENTE en inglés")
   })
 
-  it("sin idioma o con uno inválido usa español", async () => {
+  it("sin idioma o con uno inválido usa inglés, el idioma por defecto", async () => {
     await post(ask("hola"))
     await post(ask("hola", { locale: "fr" }))
+    expect(generateContent).toHaveBeenCalledTimes(2)
     for (const [call] of generateContent.mock.calls) {
-      expect(call.config.systemInstruction).toContain("ÚNICAMENTE en español")
+      expect(call.config.systemInstruction).toContain("ÚNICAMENTE en inglés")
     }
   })
 
