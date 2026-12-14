@@ -1,8 +1,9 @@
 import type { Locale } from "@/lib/content/types"
+import { defaultLocale } from "@/lib/locales"
 
-/** Cualquier valor que no sea "en" cae en español, el idioma por defecto del sitio. */
+/** Cualquier valor que no sea un idioma del sitio cae en el idioma por defecto. */
 export function parseLocale(value: unknown): Locale {
-  return value === "en" ? "en" : "es"
+  return value === "en" || value === "es" ? value : defaultLocale
 }
 
 const languageRules: Record<Locale, string> = {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Download, Languages, Menu, X } from "lucide-react"
+import { localePaths } from "@/lib/locales"
 import { cn } from "@/lib/utils"
 import { useContent } from "@/components/content-provider"
 import { profile } from "@/lib/content/shared"
@@ -41,7 +42,7 @@ export function SiteHeader() {
   // El cambio de idioma mantiene la sección que se está leyendo: los ids son los mismos.
   const otherLocale = locale === "es" ? "en" : "es"
   const otherLocaleHref =
-    (otherLocale === "en" ? "/en" : "/") + (active && active !== "inicio" ? `#${active}` : "")
+    localePaths[otherLocale] + (active && active !== "inicio" ? `#${active}` : "")
 
   return (
     <header

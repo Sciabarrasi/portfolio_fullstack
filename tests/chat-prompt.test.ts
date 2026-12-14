@@ -7,11 +7,11 @@ describe("parseLocale", () => {
   it.each([
     ["en", "en"],
     ["es", "es"],
-    ["EN", "es"],
-    ["fr", "es"],
-    [undefined, "es"],
-    [null, "es"],
-    [{ locale: "en" }, "es"],
+    ["EN", "en"],
+    ["fr", "en"],
+    [undefined, "en"],
+    [null, "en"],
+    [{ locale: "es" }, "en"],
   ])("%o → %s", (input, expected) => {
     expect(parseLocale(input)).toBe(expected)
   })

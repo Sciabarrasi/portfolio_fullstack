@@ -13,7 +13,7 @@ Actualmente busca sumarse a un equipo donde pueda seguir desarrollando software 
 - GitHub: github.com/Sciabarrasi
 - Ubicación: Santa Fe, Argentina
 - El CV en PDF (en español) se puede descargar desde el portfolio.
-- El portfolio está disponible en español y en inglés.
+- El portfolio está disponible en inglés (versión principal) y en español.
 
 ## Disponibilidad
 - Está disponible para trabajos full time y part time.

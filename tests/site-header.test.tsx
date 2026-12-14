@@ -27,8 +27,8 @@ afterEach(() => {
 })
 
 describe.each([
-  { content: es, other: "/en" },
-  { content: en, other: "/" },
+  { content: es, other: "/" },
+  { content: en, other: "/es" },
 ])("botón de idioma desde $content.locale", ({ content, other }) => {
   const link = () => screen.getByRole("link", { name: new RegExp(content.ui.header.switchDescription) })
   const renderHeader = () =>
